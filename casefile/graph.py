@@ -131,8 +131,9 @@ def step(state, claim, limits):
     return state["status"] == "running"
 
 
-def run(claim, store, limits=Limits(), state=None):
+def run(claim, store, limits=None, state=None):
     """Run a claim to a stop, from the start or from a snapshot's state."""
+    limits = limits or Limits()
     state = state or new_state(claim)
     store.save(state)
     while step(state, claim, limits):
